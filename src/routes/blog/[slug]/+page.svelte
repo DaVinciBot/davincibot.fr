@@ -2,7 +2,6 @@
 	import Renderer from '#lib/components/markdown/Renderer.svelte';
 	import Footer from '#lib/components/share/Footer.svelte';
 	import { Topbar } from '@davincibot/components';
-	import type { MarkdownRoot } from '#lib/markdown/parse.js';
 	import type { Json } from '@davincibot/database-types';
 
 	interface ArticlePost {
@@ -10,7 +9,7 @@
 		slug: string;
 		meta: Record<string, Json | undefined>;
 		body: string;
-		ast: MarkdownRoot;
+		html: string;
 		updatedAt: string | null;
 		publishedAt: string | null;
 	}
@@ -181,8 +180,8 @@
 
 			<div class="my-6 flex justify-center gap-8">
 				<article class="prose prose-invert md-article max-w-170">
-					{#if post.ast}
-						<Renderer tree={post.ast} />
+					{#if post.html}
+						<Renderer html={post.html} />
 					{:else}
 						<div class="text-left whitespace-pre-wrap">
 							{post.body}

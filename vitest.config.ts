@@ -17,7 +17,7 @@ export default mergeConfig(
 				include: [
 					'src/lib/permissions.ts',
 					'src/lib/server/blogPosts.ts',
-					'src/lib/markdown/parse.ts',
+					'src/lib/markdown/render.ts',
 					'src/lib/utils.ts',
 					'src/lib/config/site.ts',
 					'src/lib/server/sso.ts',

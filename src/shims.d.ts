@@ -27,6 +27,7 @@ declare module 'sanitize-html' {
 	interface SanitizeHtmlOptions {
 		allowedTags?: string[];
 		allowedAttributes?: Record<string, string[]>;
+		allowedClasses?: Record<string, string[]>;
 		transformTags?: Record<
 			string,
 			(tagName: string, attribs: Record<string, string>) => TransformResult

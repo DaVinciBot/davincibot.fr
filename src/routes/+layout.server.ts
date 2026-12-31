@@ -1,14 +1,13 @@
 import { building } from '$app/env';
 import type { LayoutServerLoad } from './$types';
 
-export const load: LayoutServerLoad = async ({ depends, locals, cookies }) => {
+export const load: LayoutServerLoad = async ({ depends, locals }) => {
 	depends('web:session');
 
 	if (building) {
 		return {
 			session: null,
-			user: null,
-			cookies: []
+			user: null
 		};
 	}
 
@@ -19,7 +18,6 @@ export const load: LayoutServerLoad = async ({ depends, locals, cookies }) => {
 		session: session
 			? { id: session.id, expires_at: session.expires_at, user_id: session.user_id }
 			: null,
-		user,
-		cookies: cookies.getAll()
+		user
 	};
 };
